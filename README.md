@@ -23,21 +23,21 @@ The server stores no ad data. Your API key is stored only as a SHA-256 hash.
 
 ## ⚡ 3-minute quickstart
 
-**1. Get a free API key (30 seconds).** Click: **[__ENDPOINT_URL__/auth/github](__ENDPOINT_URL__/auth/github)**
+**1. Get a free API key (30 seconds).** Click: **[https://sprouts.fyi/auth/github](https://sprouts.fyi/auth/github)**
 Sign in with GitHub. The page shows your key **once** and the exact command for step 3. Copy both.
 (Your GitHub account must be at least 30 days old. Signing in again replaces your old key.)
 
 **2. Install the skill.**
 
 ```bash
-git clone https://github.com/__GITHUB_USER__/creative-fatigue-decay-forecaster.git ~/.claude/skills/creative-fatigue-decay-forecaster
+git clone https://github.com/gbgit136/creative-fatigue-decay-forecaster.git ~/.claude/skills/creative-fatigue-decay-forecaster
 pip install pandas numpy
 ```
 
 **3. Connect Claude Code to the forecaster** (paste the command from step 1; it looks like this):
 
 ```bash
-claude mcp add --transport http creative-decay __ENDPOINT_URL__/mcp --header "Authorization: Bearer sk_live_YOUR_KEY"
+claude mcp add --transport http creative-decay https://sprouts.fyi/mcp --header "Authorization: Bearer sk_live_YOUR_KEY"
 ```
 
 ## 🧪 30-second test
