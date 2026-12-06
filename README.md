@@ -30,7 +30,7 @@ Sign in with GitHub. The page shows your key **once** and the exact command for 
 **2. Install the skill.**
 
 ```bash
-git clone https://github.com/gbgit136/creative-fatigue-decay-forecaster.git ~/.claude/skills/creative-fatigue-decay-forecaster
+git clone https://github.com/NEW_GITHUB_USERNAME/creative-fatigue-decay-forecaster.git ~/.claude/skills/creative-fatigue-decay-forecaster
 pip install pandas numpy
 ```
 
