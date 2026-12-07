@@ -37,7 +37,7 @@ pip install pandas numpy
 **3. Connect Claude Code to the forecaster** (paste the command from step 1; it looks like this):
 
 ```bash
-claude mcp add --transport http creative-decay https://sprouts.fyi/mcp --header "Authorization: Bearer sk_live_YOUR_KEY"
+claude mcp add --transport http sprouts https://sprouts.fyi/mcp --header "Authorization: Bearer sk_live_YOUR_KEY"
 ```
 
 ## 🧪 30-second test
@@ -82,7 +82,7 @@ Extra columns are fine and are ignored (they are still checked for hidden instru
 | `REJECTED: No creatives have at least 5 active days...` | The date range is too short or spend too low | Export a longer range (14–30 days) |
 | `'date' is not a valid date` | The Day column has an unusual format | Use YYYY-MM-DD dates (Meta's default) |
 | `ModuleNotFoundError: pandas` | Python libraries not installed | `pip install pandas numpy` |
-| `401 unauthorized` | Key missing, mistyped or replaced | Get a new key at the link in step 1 and re-run `claude mcp add` (first `claude mcp remove creative-decay`) |
+| `401 unauthorized` | Key missing, mistyped or replaced | Get a new key at the link in step 1 and re-run `claude mcp add` (first `claude mcp remove sprouts`) |
 | `429 rate_limited` | More than 20 requests in a minute | Wait one minute |
 | Claude doesn't use the skill | Skill folder in the wrong place | It must be at `~/.claude/skills/creative-fatigue-decay-forecaster/SKILL.md`. Restart Claude Code |
 
