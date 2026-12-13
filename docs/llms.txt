@@ -1,0 +1,151 @@
+# Creative Fatigue Decay Forecaster documentation
+
+
+> Free Claude skill that forecasts Meta ad creative fatigue. It tells hook fatigue, body fatigue and auction CPM inflation apart, and shows how many days each ad has before CPA breaks your target.
+
+The Creative Fatigue Decay Forecaster is a free Claude Code skill from Sprouts Ventures. You give it a daily Meta Ads Manager export and a target CPA. It tells you which ads are wearing out, whether the cause is the hook, the body or rising auction costs, and how many days each ad has before its cost per result crosses your target.
+
+- Product page: https://sprouts.fyi/creative-fatigue-decay-forecaster
+- Documentation: https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/
+- Source: https://github.com/sproutsfyi/creative-fatigue-decay-forecaster
+- Free API key: https://sprouts.fyi/auth/github
+- Version: 1.1.0 · MIT license · updated 2026-12-13
+
+## At a glance
+
+- **Price:** Free. One free API key from GitHub sign-in covers this skill and the Competitor Ad Copy Gap Analysis.
+- **Runs in:** Claude Code (terminal, desktop app Code tab, VS Code and JetBrains).
+- **You provide:** A daily Meta Ads Manager CSV export (14+ days is best) and your target CPA.
+- **You get:** A diagnosis, fatigue score, 7-day CPA projection and days-to-breach for every ad, plus actions.
+- **Privacy:** Ad IDs and names are replaced with one-way codes on your machine. The server stores no ad data.
+- **Needs:** Python 3 with pandas and numpy.
+
+## What it does
+
+- Diagnoses each ad as Hook Fatigue, Body Fatigue, Auction CPM Inflation or Healthy Scaling
+- Projects each ad's CPA 7 days ahead and the number of days until it crosses your target CPA
+- Fatigue score from 0 to 100 with a confidence level per ad
+- Kill list, fix per diagnosis and budget shift plan written by Claude from the forecast
+- Ad IDs and names are hashed on your computer before anything is sent
+- Blocks CSV cells that carry hidden instructions or spreadsheet formulas
+
+## The four diagnoses
+
+| Name | What it means | What to do |
+|---|---|---|
+| Hook Fatigue | Fewer people stop scrolling in the first 3 seconds (hook rate falls, CPM flat). | Make a new opening: hook, thumbnail or first line. Keep the body that works. |
+| Body Fatigue | People still stop, but stop watching or clicking (hold rate and CTR fall). | Keep the hook. Change the middle, the offer or the CTA, and cap frequency. |
+| Auction CPM Inflation | The ad is steady but ad space got more expensive (CPM rises). | Change audience, placements or bids before you replace the ad. |
+| Healthy Scaling | No meaningful fatigue in the window. | Keep scaling gradually and check again in a few days. |
+
+## Screenshots (real output on sample data)
+
+![Creative Fatigue Decay Forecaster readout table by Sprouts Ventures for 5 sample Meta ads at a $30.00 target CPA. UGC_Testimonial_HookA_v3 has Hook Fatigue, fatigue score 74, CPA $29.06 now and $36.11 in 7 days, breaching target in 2 days. Founder_Story_Long_v1 has Body Fatigue, score 69, breach in 1 day. Product_Demo_30s_v2 has Auction CPM Inflation, breach in 16 days. Static_Offer_20pct_v2 and Unboxing_Reel_v4 are Healthy Scaling.](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/assets/creative-fatigue-forecast-readout.png)
+
+*The forecast readout from a real run on the repository's sample export: diagnosis, fatigue score, CPA now and in 7 days, and days until each ad breaks a $30 target CPA.*
+
+![Diverging bar chart of the change in hook rate, hold rate, click-through rate and CPM for each sample ad over 14 days. The Hook Fatigue ad shows hook rate down 42% and CTR down 32% with CPM up 1%. The Body Fatigue ad shows hold rate down 37%. The Auction CPM Inflation ad shows CPM up 56% with CTR down only 2%.](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/assets/creative-fatigue-signal-breakdown.png)
+
+*Why each ad got its diagnosis. Hook rate falling with flat CPM means hook fatigue; CPM rising while engagement holds means auction inflation.*
+
+![Terminal output of the local sanitizer script: 5 creatives and 70 rows ready, one ad dropped for low volume, and a mapping of one-way codes such as creative_ae5f6cf179 to ad names that is printed only on the user's screen.](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/assets/creative-fatigue-local-sanitizer.png)
+
+*Step 1 runs on your computer. Ad names become one-way codes before anything is sent to the forecasting server.*
+
+## Install in 3 minutes
+
+1. **Get a free API key.** Sign in with GitHub at sprouts.fyi/auth/github. The page shows your key once, with the exact connect command. Your GitHub account must be at least 30 days old.
+2. **Install the skill.** Clone the skill into your Claude Code skills folder and install the two Python libraries it uses.
+
+   ```
+   git clone https://github.com/sproutsfyi/creative-fatigue-decay-forecaster.git ~/.claude/skills/creative-fatigue-decay-forecaster
+   pip install pandas numpy
+   ```
+3. **Connect Claude Code to Sprouts.** Paste the command from step 1. It adds the Sprouts MCP server with your key.
+
+   ```
+   claude mcp add --transport http sprouts https://sprouts.fyi/mcp --header "Authorization: Bearer sk_live_YOUR_KEY"
+   ```
+4. **Run it.** Open Claude Code and ask in plain English. Try the bundled sample first.
+
+   ```
+   Use the creative fatigue decay forecaster on ~/.claude/skills/creative-fatigue-decay-forecaster/fixtures/sample_meta_export.csv with a target CPA of $30.
+   ```
+
+## The 10 CSV columns it needs
+
+In Meta Ads Manager open the Ads tab, choose Breakdown, By Time, Day, add these columns under Columns, Customize, then Reports, Export table data, CSV. Export 14 days or more. Ads with fewer than 5 active days or 1,000 impressions are skipped.
+
+| Column | Also accepted | Used for |
+|---|---|---|
+| `Ad ID` | ad_id | Hashed on your computer, never sent |
+| `Ad name` | ad_name | Hashed on your computer, never sent |
+| `Day` | Date, Reporting starts | Daily trend |
+| `Impressions` | - | Volume, CPM, CTR |
+| `Reach` | - | Frequency |
+| `Amount spent (USD)` | Amount spent, Spend | CPM, CPA |
+| `Link clicks` | Clicks | CTR |
+| `Results` | Conversions, Purchases | CPA |
+| `3-second video plays` | 3-second video views | Hook rate (0 for image ads) |
+| `ThruPlays` | - | Hold rate (0 for image ads) |
+
+## Troubleshooting
+
+| You see | Fix |
+|---|---|
+| `REJECTED: Missing required column(s)` | Add the missing column under Columns, Customize and export again. |
+| `REJECTED: Spreadsheet formula injection detected` | A cell starts with =, +, - or @. Rename the ad or remove that cell. |
+| `REJECTED: Prompt-injection marker detected` | A cell holds text such as {{, eval( or 'ignore previous instructions'. Rename that ad. |
+| `REJECTED: clicks cannot exceed impressions` | Two columns are mixed up. Check Link clicks and Impressions. |
+| `REJECTED: No creatives have at least 5 active days` | Export a longer range, 14 to 30 days. |
+| `401 unauthorized` | Get a new key at sprouts.fyi/auth/github, run claude mcp remove sprouts, then claude mcp add again. |
+| `429 rate_limited` | More than 20 requests in a minute. Wait one minute. |
+| `Claude does not use the skill` | The file must be at ~/.claude/skills/creative-fatigue-decay-forecaster/SKILL.md. Restart Claude Code. |
+
+## FAQ
+
+### What is creative fatigue in Meta ads?
+
+Creative fatigue is when an ad's results get worse because the same people have seen it too often. Fewer viewers stop on it, fewer click, and the cost per result rises even though the targeting did not change.
+
+### How does the forecaster tell creative fatigue apart from rising auction costs?
+
+It compares how hook rate, hold rate and click-through rate changed against how CPM changed over the same days. If engagement holds while CPM climbs, the ad is fine and the auction got more expensive, so it is labeled Auction CPM Inflation instead of fatigue.
+
+### What is the difference between hook fatigue and body fatigue?
+
+Hook fatigue means fewer people stop scrolling in the first 3 seconds, so the fix is a new opening. Body fatigue means people still stop but stop watching or clicking, so the fix is a new middle, offer or call to action under the same hook.
+
+### How much data does it need?
+
+Each ad needs at least 5 active days and 1,000 impressions, or it is skipped. A daily export of 14 days or more gives the most reliable read.
+
+### Does it send my ad names or account data to a server?
+
+No. A script on your computer replaces every Ad ID and Ad name with a one-way code before anything is sent, and only daily numbers for those codes leave your machine. The server stores no ad data, and your API key is stored only as a SHA-256 hash.
+
+### Is the Creative Fatigue Decay Forecaster free?
+
+Yes. Sign in with GitHub at sprouts.fyi/auth/github to get a free API key. The same key also works for the Competitor Ad Copy Gap Analysis skill. Each key allows 20 requests per minute.
+
+### What does days to breach target CPA mean?
+
+It is the forecast number of days until the ad's cost per result crosses the target CPA you entered. It is empty when no breach is projected within the forecast horizon.
+
+### Which platforms does it support?
+
+It is built and tested for daily exports from Meta Ads Manager, which covers Facebook and Instagram ads.
+
+### Where does it run?
+
+In Claude Code: the terminal app, the Code tab of the Claude desktop app, and the VS Code and JetBrains extensions. It needs Python 3 with pandas and numpy.
+
+### Is the forecast a guarantee?
+
+No. Forecasts are statistical estimates from the days you export. Treat them as an early warning and confirm with your own tests.
+
+## More from Sprouts Ventures
+
+- [Competitor Ad Copy Gap Analysis](https://sprouts.fyi/competitor-ad-copy-gap-analysis): Hook and objection gaps against competitors on Meta and TikTok, with 5 briefs.
+- [Unslop: Growth Marketing](https://sprouts.fyi/unslop): Finds and fixes AI slop in ads, landing pages, email, push and dashboards.
+- [KernRead](https://sprouts.fyi/kernread): A free, private Chrome extension for bionic-style reading, with a reading ruler and reader mode.
