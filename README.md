@@ -2,6 +2,12 @@
 
 A free [Claude Code](https://claude.com/claude-code) skill that tells you **which Meta (Facebook/Instagram) ads are wearing out, why, and how many days you have before each one stops being profitable**.
 
+**[Product page](https://sprouts.fyi/creative-fatigue-decay-forecaster)** · **[Documentation](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/)** · **[Free API key](https://sprouts.fyi/auth/github)** · Sister skill: [Competitor Ad Copy Gap Analysis](https://sprouts.fyi/competitor-ad-copy-gap-analysis) · More from [Sprouts Ventures](https://sprouts.fyi/)
+
+![Creative Fatigue Decay Forecaster readout table by Sprouts Ventures for 5 sample Meta ads at a $30 target CPA, showing each ad's diagnosis, fatigue score, CPA now and in 7 days, and days until it breaches the target](docs/assets/creative-fatigue-forecast-readout.png)
+
+*Real output from the bundled sample export (`fixtures/sample_meta_export.csv`). Sample data, illustrative only.*
+
 Each ad gets one of four plain-English diagnoses:
 
 | Diagnosis | What it means | What to do |
@@ -10,6 +16,16 @@ Each ad gets one of four plain-English diagnoses:
 | **Body Fatigue** | People still stop, but stop watching or clicking | Keep the hook, change the middle/offer/CTA |
 | **Auction CPM Inflation** | The ad is fine, ad space got more expensive | Change audience or placements before replacing the ad |
 | **Healthy Scaling** | No meaningful fatigue | Keep going |
+
+## Screenshots
+
+![Diverging bar chart of the change in hook rate, hold rate, click-through rate and CPM for each sample ad over 14 days. The Hook Fatigue ad shows hook rate down 42% and CTR down 32% with CPM up 1%. The Body Fatigue ad shows hold rate down 37%. The Auction CPM Inflation ad shows CPM up 56% with CTR down only 2%.](docs/assets/creative-fatigue-signal-breakdown.png)
+
+*Why each ad got its diagnosis. Hook rate falling with flat CPM means hook fatigue; CPM rising while engagement holds means auction inflation.*
+
+![Terminal output of the local sanitizer script: 5 creatives and 70 rows ready, one ad dropped for low volume, and a mapping of one-way codes such as creative_ae5f6cf179 to ad names that is printed only on the user's screen.](docs/assets/creative-fatigue-local-sanitizer.png)
+
+*Step 1 runs on your computer. Ad names become one-way codes before anything is sent to the forecasting server.*
 
 ## 🔒 Privacy guarantee
 
@@ -30,7 +46,7 @@ Sign in with GitHub. The page shows your key **once** and the exact command for 
 **2. Install the skill.**
 
 ```bash
-git clone https://github.com/sproutsfyi/creative-fatigue-decay-forecaster.git/sproutsfyi/creative-fatigue-decay-forecaster.git/NEW_GITHUB_USERNAME/creative-fatigue-decay-forecaster.git ~/.claude/skills/creative-fatigue-decay-forecaster
+git clone https://github.com/sproutsfyi/creative-fatigue-decay-forecaster.git ~/.claude/skills/creative-fatigue-decay-forecaster
 pip install pandas numpy
 ```
 
@@ -103,3 +119,7 @@ python3 scripts/generate_sample_data.py   # regenerate the synthetic fixture
 ```
 
 The forecasting model runs on a hosted server and is not part of this repository. This repository contains only the local sanitizer and the Claude Code skill. MIT licensed.
+
+## FAQ
+
+Answers to common questions (what creative fatigue is, hook vs body fatigue, how much data you need, privacy) are on the [product page](https://sprouts.fyi/creative-fatigue-decay-forecaster#faq) and in the [documentation](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/#faq).

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/sitemap.xml
