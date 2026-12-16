@@ -3,7 +3,7 @@
 
 > Free Claude skill that forecasts Meta ad creative fatigue. It tells hook fatigue, body fatigue and auction CPM inflation apart, and shows how many days each ad has before CPA breaks your target.
 
-The Creative Fatigue Decay Forecaster is a free Claude Code skill from Sprouts Ventures. You give it a daily Meta Ads Manager export and a target CPA. It tells you which ads are wearing out, whether the cause is the hook, the body or rising auction costs, and how many days each ad has before its cost per result crosses your target.
+The Creative Fatigue Decay Forecaster is a free Claude Code skill from Sprouts. You give it a daily Meta Ads Manager export and a target CPA. It tells you which ads are wearing out, whether the cause is the hook, the body or rising auction costs, and how many days each ad has before its cost per result crosses your target.
 
 - Product page: https://sprouts.fyi/creative-fatigue-decay-forecaster
 - Documentation: https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/
@@ -40,7 +40,7 @@ The Creative Fatigue Decay Forecaster is a free Claude Code skill from Sprouts V
 
 ## Screenshots (real output on sample data)
 
-![Creative Fatigue Decay Forecaster readout table by Sprouts Ventures for 5 sample Meta ads at a $30.00 target CPA. UGC_Testimonial_HookA_v3 has Hook Fatigue, fatigue score 74, CPA $29.06 now and $36.11 in 7 days, breaching target in 2 days. Founder_Story_Long_v1 has Body Fatigue, score 69, breach in 1 day. Product_Demo_30s_v2 has Auction CPM Inflation, breach in 16 days. Static_Offer_20pct_v2 and Unboxing_Reel_v4 are Healthy Scaling.](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/assets/creative-fatigue-forecast-readout.png)
+![Creative Fatigue Decay Forecaster readout table by Sprouts for 5 sample Meta ads at a $30.00 target CPA. UGC_Testimonial_HookA_v3 has Hook Fatigue, fatigue score 74, CPA $29.06 now and $36.11 in 7 days, breaching target in 2 days. Founder_Story_Long_v1 has Body Fatigue, score 69, breach in 1 day. Product_Demo_30s_v2 has Auction CPM Inflation, breach in 16 days. Static_Offer_20pct_v2 and Unboxing_Reel_v4 are Healthy Scaling.](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/assets/creative-fatigue-forecast-readout.png)
 
 *The forecast readout from a real run on the repository's sample export: diagnosis, fatigue score, CPA now and in 7 days, and days until each ad breaks a $30 target CPA.*
 
@@ -144,7 +144,7 @@ In Claude Code: the terminal app, the Code tab of the Claude desktop app, and th
 
 No. Forecasts are statistical estimates from the days you export. Treat them as an early warning and confirm with your own tests.
 
-## More from Sprouts Ventures
+## More from Sprouts
 
 - [Competitor Ad Copy Gap Analysis](https://sprouts.fyi/competitor-ad-copy-gap-analysis): Hook and objection gaps against competitors on Meta and TikTok, with 5 briefs.
 - [Unslop: Growth Marketing](https://sprouts.fyi/unslop): Finds and fixes AI slop in ads, landing pages, email, push and dashboards.

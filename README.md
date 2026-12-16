@@ -2,9 +2,9 @@
 
 A free [Claude Code](https://claude.com/claude-code) skill that tells you **which Meta (Facebook/Instagram) ads are wearing out, why, and how many days you have before each one stops being profitable**.
 
-**[Product page](https://sprouts.fyi/creative-fatigue-decay-forecaster)** · **[Documentation](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/)** · **[Free API key](https://sprouts.fyi/auth/github)** · Sister skill: [Competitor Ad Copy Gap Analysis](https://sprouts.fyi/competitor-ad-copy-gap-analysis) · More from [Sprouts Ventures](https://sprouts.fyi/)
+**[Product page](https://sprouts.fyi/creative-fatigue-decay-forecaster)** · **[Documentation](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/)** · **[Free API key](https://sprouts.fyi/auth/github)** · Sister skill: [Competitor Ad Copy Gap Analysis](https://sprouts.fyi/competitor-ad-copy-gap-analysis) · More from [Sprouts](https://sprouts.fyi/)
 
-![Creative Fatigue Decay Forecaster readout table by Sprouts Ventures for 5 sample Meta ads at a $30 target CPA, showing each ad's diagnosis, fatigue score, CPA now and in 7 days, and days until it breaches the target](docs/assets/creative-fatigue-forecast-readout.png)
+![Creative Fatigue Decay Forecaster readout table by Sprouts for 5 sample Meta ads at a $30 target CPA, showing each ad's diagnosis, fatigue score, CPA now and in 7 days, and days until it breaches the target](docs/assets/creative-fatigue-forecast-readout.png)
 
 *Real output from the bundled sample export (`fixtures/sample_meta_export.csv`). Sample data, illustrative only.*
 
