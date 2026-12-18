@@ -15,4 +15,4 @@ This repository never contains real API keys. Keys belong in a local `.env` file
 
 If you think a key was exposed, tell us at once so we can revoke it.
 
-Sprouts, a growth marketing and AI lab based in Toronto, Ontario, Canada.
+Sprouts, an AI growth lab based in Toronto, Ontario, Canada.
