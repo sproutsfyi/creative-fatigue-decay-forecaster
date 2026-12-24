@@ -1,8 +1,12 @@
-# Creative Fatigue Decay Forecaster
+# Creative Fatigue Decay Forecaster (Claude skill)
+
+[![Tests](https://github.com/sproutsfyi/creative-fatigue-decay-forecaster/actions/workflows/tests.yml/badge.svg)](https://github.com/sproutsfyi/creative-fatigue-decay-forecaster/actions/workflows/tests.yml)
+[![Latest release](https://img.shields.io/github/v/release/sproutsfyi/creative-fatigue-decay-forecaster)](https://github.com/sproutsfyi/creative-fatigue-decay-forecaster/releases/latest)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 A free [Claude Code](https://claude.com/claude-code) skill that tells you **which Meta (Facebook/Instagram) ads are wearing out, why, and how many days you have before each one stops being profitable**.
 
-**[Product page](https://sprouts.fyi/creative-fatigue-decay-forecaster)** · **[Documentation](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/)** · **[Free API key](https://sprouts.fyi/auth/github)** · Sister skill: [Competitor Ad Copy Gap Analysis](https://sprouts.fyi/competitor-ad-copy-gap-analysis) · More from [Sprouts](https://sprouts.fyi/)
+**[Product page](https://sprouts.fyi/creative-fatigue-decay-forecaster)** · **[Documentation](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/)** · **[Free API key](https://sprouts.fyi/auth/github)**
 
 ![Creative Fatigue Decay Forecaster readout table by Sprouts for 5 sample Meta ads at a $30 target CPA, showing each ad's diagnosis, fatigue score, CPA now and in 7 days, and days until it breaches the target](docs/assets/creative-fatigue-forecast-readout.png)
 
@@ -27,7 +31,7 @@ Each ad gets one of four plain-English diagnoses:
 
 *Step 1 runs on your computer. Ad names become one-way codes before anything is sent to the forecasting server.*
 
-## 🔒 Privacy guarantee
+## Privacy
 
 Your CSV **never leaves your computer as-is**. Before anything is sent, a small script on your machine (`scripts/sanitize.py`):
 
@@ -37,7 +41,7 @@ Your CSV **never leaves your computer as-is**. Before anything is sent, a small 
 
 The server stores no ad data. Your API key is stored only as a SHA-256 hash.
 
-## ⚡ 3-minute quickstart
+## 3-minute quickstart
 
 **1. Get a free API key (30 seconds).** Click: **[https://sprouts.fyi/auth/github](https://sprouts.fyi/auth/github)**
 Sign in with GitHub. The page shows your key **once** and the exact command for step 3. Copy both.
@@ -56,7 +60,7 @@ pip install pandas numpy
 claude mcp add --transport http sprouts https://sprouts.fyi/mcp --header "Authorization: Bearer sk_live_YOUR_KEY"
 ```
 
-## 🧪 30-second test
+## 30-second test
 
 Open Claude Code and type:
 
@@ -68,7 +72,7 @@ Then try your own export:
 
 > Forecast creative fatigue for `~/Downloads/my-meta-export.csv`. My target CPA is $45.
 
-## 📄 Required CSV columns (10)
+## Required CSV columns (10)
 
 In Meta Ads Manager: **Ads** tab → **Breakdown → By Time → Day** → **Columns → Customize** and include these columns → **Reports → Export table data → .csv**. Export **14+ days** for best results.
 
@@ -87,7 +91,7 @@ In Meta Ads Manager: **Ads** tab → **Breakdown → By Time → Day** → **Col
 
 Extra columns are fine and are ignored (they are still checked for hidden instructions). Ads with fewer than **5 active days** or **1,000 impressions** are skipped because there isn't enough data to forecast.
 
-## 🛠️ Troubleshooting (plain English)
+## Troubleshooting (plain English)
 
 | You see | What it means | Fix |
 |---|---|---|
@@ -122,4 +126,38 @@ The forecasting model runs on a hosted server and is not part of this repository
 
 ## FAQ
 
-Answers to common questions (what creative fatigue is, hook vs body fatigue, how much data you need, privacy) are on the [product page](https://sprouts.fyi/creative-fatigue-decay-forecaster#faq) and in the [documentation](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/#faq).
+### What is creative fatigue in Meta ads?
+Creative fatigue is when an ad's results get worse because the same people have seen it too often. Fewer viewers stop on it, fewer click, and the cost per result rises even though the targeting did not change.
+
+### How does the forecaster tell creative fatigue apart from rising auction costs?
+It compares how hook rate, hold rate and click-through rate changed against how CPM changed over the same days. If engagement holds while CPM climbs, the ad is fine and the auction got more expensive, so it is labeled Auction CPM Inflation instead of fatigue.
+
+### What is the difference between hook fatigue and body fatigue?
+Hook fatigue means fewer people stop scrolling in the first 3 seconds, so the fix is a new opening. Body fatigue means people still stop but stop watching or clicking, so the fix is a new middle, offer or call to action under the same hook.
+
+### How much data does it need?
+Each ad needs at least 5 active days and 1,000 impressions, or it is skipped. A daily export of 14 days or more gives the most reliable read.
+
+### Does it send my ad names or account data to a server?
+No. A script on your computer replaces every Ad ID and Ad name with a one-way code before anything is sent, and only daily numbers for those codes leave your machine. The server stores no ad data, and your API key is stored only as a SHA-256 hash.
+
+### Is the Creative Fatigue Decay Forecaster free?
+Yes. Sign in with GitHub at sprouts.fyi/auth/github to get a free API key. The same key also works for the Competitor Ad Copy Gap Analysis skill. Each key allows 20 requests per minute.
+
+### Is the forecast a guarantee?
+No. Forecasts are statistical estimates from the days you export. Treat them as an early warning and confirm with your own tests.
+
+More answers are in the [documentation](https://sproutsfyi.github.io/creative-fatigue-decay-forecaster/#faq).
+
+## More free skills from Sprouts
+
+- [Unslop: Growth Marketing](https://github.com/sproutsfyi/unslop-growth-marketing): finds and fixes AI slop in ads, landing pages, email, push, dashboards and decks. No key.
+- [ClipLens](https://github.com/sproutsfyi/cliplens): turns YouTube, TikTok and Instagram links into checked transcripts, exact quotes and growth insights. No key.
+- [Next Dollar](https://github.com/sproutsfyi/next-dollar): shows which channel, ad set or placement should get your next ad dollar.
+- [Competitor Ad Copy Gap Analysis](https://github.com/sproutsfyi/competitor-ad-copy-gap-analysis): finds the hooks and objections competitors use on Meta and TikTok that you don't.
+
+## About
+
+Made by [Sprouts](https://sprouts.fyi). Questions and bugs: [open an issue](https://github.com/sproutsfyi/creative-fatigue-decay-forecaster/issues/new/choose) or read [CONTRIBUTING.md](CONTRIBUTING.md). If the forecast helped you replace an ad in time, a star helps other media buyers find it.
+
+License: [MIT](LICENSE).
