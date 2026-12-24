@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you reference this tool, please cite it as below."
+title: "Creative Fatigue Decay Forecaster"
+abstract: "A Claude Code skill that forecasts Meta ad creative fatigue and separates hook fatigue, body fatigue and auction CPM inflation."
+type: software
+authors:
+  - name: "Sprouts"
+    website: "https://sprouts.fyi"
+version: 1.1.0
+date-released: 2026-12-16
+license: MIT
+url: "https://sprouts.fyi/creative-fatigue-decay-forecaster"
+repository-code: "https://github.com/sproutsfyi/creative-fatigue-decay-forecaster"
+keywords:
+  - creative fatigue
+  - Meta ads
+  - CPA forecast
+  - Claude skill

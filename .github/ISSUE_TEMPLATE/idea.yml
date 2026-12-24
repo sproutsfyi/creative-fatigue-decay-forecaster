@@ -1,0 +1,15 @@
+name: Request a column, platform or output
+description: "An export format or readout the forecaster should support"
+labels: [enhancement]
+body:
+  - type: textarea
+    id: q1
+    attributes:
+      label: "What you need"
+    validations:
+      required: true
+  - type: textarea
+    id: q2
+    attributes:
+      label: "Column headers in your export, if relevant"
+      description: "Headers only. Do not post real account data."
